@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcStockService";
+
+package stocks;
+
+service Stocks{
+    rpc GetStocks (StockRequest) returns (StockReply);
+}
+
+message StockRequest{
+    repeated int32 makeIds = 1;
+    repeated int32 fuelTypes = 2;
+    int32 minBudget = 3;
+    int32 maxBudget = 4;
+    string sortBy = 5;
+    int32 page = 6;
+    int32 pageSize = 7;
+}
+
+message Stock
+{
+    int32 id = 1;
+    int32 makeId = 2;
+    string makeName = 3;
+    string modelName = 4;
+    int32 makeYear = 5;
+    int32 fuelType = 6;
+    int32 price = 7;
+    int32 distance = 8;
+    string city = 9;
+}
+
+message StockReply
+{
+    repeated Stock stocks = 1;
+}
